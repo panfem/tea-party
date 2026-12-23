@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Приглашение на Безумное чаепитие</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at 30% 20%, #3b1e4d, #1a0b26 60%, #0d0513);
+    font-family: 'Georgia', serif;
+    color: #f5e6c8;
+    overflow: hidden;
+    padding: 20px;
+  }
+
+  .card {
+    position: relative;
+    width: min(520px, 100%);
+    background: linear-gradient(160deg, #fdf6e3, #f3e2b8);
+    color: #3b2a1a;
+    border-radius: 22px;
+    padding: 38px 30px 30px;
+    box-shadow: 0 25px 60px rgba(0,0,0,.6), 0 0 0 6px #8b5e3c, 0 0 0 10px #d4a857;
+    text-align: center;
+    animation: floatCard 6s ease-in-out infinite;
+  }
+  @keyframes floatCard {
+    0%,100% { transform: translateY(0) rotate(-0.4deg); }
+    50% { transform: translateY(-12px) rotate(0.4deg); }
+  }
+
+  .card::before {
+    content: "♠ ♥ ♦ ♣";
+    position: absolute;
+    top: 10px; left: 0; right: 0;
+    font-size: 14px;
+    letter-spacing: 12px;
+    color: #b08a4a;
+    opacity: .7;
+  }
+
+  h1 {
+    font-size: 26px;
+    margin: 18px 0 8px;
+    font-style: italic;
+    color: #5a2d82;
+    text-shadow: 1px 1px 0 #e6c98a;
+  }
+  .subtitle {
+    font-size: 15px;
+    font-style: italic;
+    color: #7a5c3a;
+    margin-bottom: 18px;
+  }
+  .text {
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 26px;
+    color: #4a3520;
+  }
+  .text em { color: #8b3a62; font-style: italic; }
+
+  .buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+  button {
+    font-family: inherit;
+    font-size: 17px;
+    padding: 12px 30px;
+    border-radius: 999px;
+    border: 2px solid #8b5e3c;
+    cursor: pointer;
+    transition: transform .15s, box-shadow .15s, background .2s, opacity .2s;
+    font-weight: bold;
+    letter-spacing: .5px;
+  }
+  .btn-yes {
+    background: linear-gradient(180deg, #c58b3a, #a0662a);
+    color: #fff8e7;
+    box-shadow: 0 6px 0 #6b4416;
+  }
+  .btn-yes:hover:not(:disabled) { transform: translateY(-3px); box-shadow: 0 9px 0 #6b4416; }
+  .btn-yes:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 2px 0 #6b4416; }
+
+  .btn-no {
+    background: linear-gradient(180deg, #e8dcc0, #d3c19a);
+    color: #6b4416;
+    box-shadow: 0 6px 0 #a8916a;
+  }
+  .btn-no:hover:not(:disabled) { transform: translateY(-3px); box-shadow: 0 9px 0 #a8916a; }
+  .btn-no:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 2px 0 #a8916a; }
+
+  button:disabled { cursor: default; }
+
+  .btn-again {
+    display: none;
+    margin-top: 22px;
+    background: linear-gradient(180deg, #8b5e9c, #5a2d82);
+    color: #fdf6e3;
+    border-color: #3b1e4d;
+    box-shadow: 0 6px 0 #2a1238;
+  }
+  .btn-again.show { display: inline-block; animation: fadeIn .5s ease; }
+  .btn-again:hover { transform: translateY(-3px); box-shadow: 0 9px 0 #2a1238; }
+  .btn-again:active { transform: translateY(3px); box-shadow: 0 2px 0 #2a1238; }
+
+  .error {
+    margin-top: 18px;
+    min-height: 24px;
+    color: #b02a2a;
+    font-size: 14px;
+    font-style: italic;
+    opacity: 0;
+    transform: translateY(-6px);
+    transition: opacity .25s, transform .25s;
+  }
+  .error.show { opacity: 1; transform: translateY(0); }
+  .card.shake { animation: shake .45s; }
+  @keyframes shake {
+    0%,100% { transform: translateX(0); }
+    20% { transform: translateX(-10px) rotate(-1deg); }
+    40% { transform: translateX(10px) rotate(1deg); }
+    60% { transform: translateX(-7px); }
+    80% { transform: translateX(7px); }
+  }
+
+  .scene {
+    display: none;
+    margin-top: 20px;
+    position: relative;
+    height: 220px;
+  }
+  .scene.show { display: block; }
+
+  .scene .item {
+    position: absolute;
+    font-size: 38px;
+    animation: bob 3s ease-in-out infinite;
+  }
+  @keyframes bob {
+    0%,100% { transform: translateY(0) rotate(-6deg); }
+    50% { transform: translateY(-14px) rotate(6deg); }
+  }
+  .cup1  { left: 8%;  top: 20px;  animation-delay: 0s; }
+  .cup2  { left: 30%; top: 80px;  animation-delay: .4s; }
+  .cup3  { right: 10%; top: 30px; animation-delay: .8s; }
+  .cat   { left: 46%; top: 10px;  animation-delay: .2s; font-size: 44px; }
+  .hare  { left: 20%; top: 120px; animation-delay: .6s; font-size: 42px; }
+  .clock { right: 22%; top: 110px; animation-delay: 1s; font-size: 42px; }
+  .hat   { left: 4%;  top: 110px; animation-delay: .3s; font-size: 40px; }
+  .rose1 { right: 4%; top: 90px;  animation-delay: .5s; font-size: 34px; }
+  .rose2 { left: 60%; top: 130px; animation-delay: .9s; font-size: 34px; }
+
+  .answer {
+    display: none;
+    margin-top: 14px;
+    font-size: 15px;
+    font-style: italic;
+    line-height: 1.6;
+    color: #5a2d82;
+    animation: fadeIn .8s ease;
+  }
+  .answer.show { display: block; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .steam {
+    position: absolute;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.5);
+    animation: steam 2.5s linear infinite;
+  }
+  @keyframes steam {
+    0% { opacity: .6; transform: translateY(0) scale(1); }
+    100% { opacity: 0; transform: translateY(-40px) scale(2.2); }
+  }
+</style>
+</head>
+<body>
+
+<div class="card" id="card">
+  <h1>Безумное чаепитие</h1>
+  <div class="subtitle">~ приглашение, которого не было ~</div>
+
+  <div class="text">
+    <p>Дорогой гость!</p>
+    <p style="margin-top:8px">
+      Мы — <em>Шляпник, Мартовский Заяц и одна очень наглая мышь</em> —
+      приглашаем вас на чай, который уже давно остыл, но мы всё равно
+      нальём его вновь. В программе: <em>бессмысленные загадки,
+      вращение часов назад и роза, которая не знает, какого она цвета.</em>
+    </p>
+    <p style="margin-top:8px">Придёте?</p>
+  </div>
+
+  <div class="buttons">
+    <button class="btn-yes" id="yesBtn">Да, конечно!</button>
+    <button class="btn-no" id="noBtn">Нет, спасибо</button>
+  </div>
+
+  <div class="error" id="error"></div>
+
+  <div class="scene" id="scene">
+    <span class="item cup1">☕</span>
+    <span class="item cup2">🍵</span>
+    <span class="item cup3">☕</span>
+    <span class="item cat">🐱</span>
+    <span class="item hare">🐰</span>
+    <span class="item clock">🕰️</span>
+    <span class="item hat">🎩</span>
+    <span class="item rose1">🌹</span>
+    <span class="item rose2">🌹</span>
+    <span class="steam" style="left:12%; top:20px; animation-delay:0s"></span>
+    <span class="steam" style="left:34%; top:80px; animation-delay:.7s"></span>
+    <span class="steam" style="right:14%; top:30px; animation-delay:1.2s"></span>
+  </div>
+
+  <div class="answer" id="answer"></div>
+
+  <button class="btn-again" id="againBtn">Ещё раз</button>
+</div>
+
+<script>
+  const yesBtn = document.getElementById('yesBtn');
+  const noBtn = document.getElementById('noBtn');
+  const againBtn = document.getElementById('againBtn');
+  const error = document.getElementById('error');
+  const scene = document.getElementById('scene');
+  const answer = document.getElementById('answer');
+  const card = document.getElementById('card');
+
+  const noAnswers = [
+    'Ошибка 404: Отказ не найден. Часы уже показывают «да».',
+    'Ошибка: Вы сказали «нет», но мышь уже украла ваше слово.',
+    'Ошибка: «Нет» — это неправильное число. Попробуйте ещё раз.',
+    'Ошибка: Отказ отклонён Безумным чаепитием. Причина: слишком много чая.',
+    'Ошибка: Кот съел ваш отказ. Придётся соглашаться.'
+  ];
+
+  const yesAnswers = [
+    `<p>🌸 <strong>Прекрасно!</strong> Вы вступаете в чаепитие, которое
+     началось вчера и закончится завтра.</p>
+     <p style="margin-top:8px">Правила: <em>чашки меняются местами,
+     часы идут назад, а роза — красная только до заката.</em>
+     Приходите ровно в шесть, но помните: шесть — это не число,
+     а настроение.</p>
+     <p style="margin-top:8px">Ждём вас <em>никогда</em>. Или <em>всегда</em>.
+     Это одно и то же.</p>`,
+
+    `<p>🎩 <strong>Принято!</strong> Но предупреждаю: чай у нас подают вчера,
+     а сегодня уже выпили.</p>
+     <p style="margin-top:8px">Ваше место за столом — то, которого нет.
+     Приходите, когда часы пробьют тринадцать. Или не приходите —
+     это тоже считается.</p>`,
+
+    `<p>🐰 <strong>Отлично!</strong> Мартовский Заяц уже записал вас
+     в список тех, кого не ждали.</p>
+     <p style="margin-top:8px">Не забудьте принести <em>полтора
+     отсутствия</em> и одну <em>невидимую вилку</em>. Сахар мы
+     не кладём — мы его спрашиваем, и он обычно соглашается.</p>`,
+
+    `<p>🕰️ <strong>Так и быть!</strong> Но учтите: опоздавшие приходят
+     первыми, а первые — вообще не приходят.</p>
+     <p style="margin-top:8px">Если встретите по дороге <em>улыбку
+     без кота</em> — не удивляйтесь, это наш почтальон.</p>`,
+
+    `<p>🌹 <strong>Согласны!</strong> Роза уже покраснела от смущения,
+     а Шляпник надел шляпу на чайник — в знак уважения.</p>
+     <p style="margin-top:8px">Ваш стул стоит там, где его нет.
+     Ищите его между <em>«слишком рано»</em> и <em>«уже поздно»</em>.
+     Мышь обещала не кусаться. Она обещала.</p>`
+  ];
+
+  yesBtn.addEventListener('click', () => {
+    error.classList.remove('show');
+    error.textContent = '';
+    scene.classList.add('show');
+    answer.innerHTML = yesAnswers[Math.floor(Math.random() * yesAnswers.length)];
+    answer.classList.add('show');
+    yesBtn.disabled = true;
+    noBtn.disabled = true;
+    yesBtn.style.opacity = .6;
+    noBtn.style.opacity = .6;
+    againBtn.classList.add('show');
+  });
+
+  noBtn.addEventListener('click', () => {
+    error.textContent = noAnswers[Math.floor(Math.random() * noAnswers.length)];
+    error.classList.add('show');
+    card.classList.remove('shake');
+    void card.offsetWidth;
+    card.classList.add('shake');
+  });
+
+  againBtn.addEventListener('click', () => {
+    scene.classList.remove('show');
+    answer.classList.remove('show');
+    answer.innerHTML = '';
+    error.classList.remove('show');
+    error.textContent = '';
+    yesBtn.disabled = false;
+    noBtn.disabled = false;
+    yesBtn.style.opacity = '';
+    noBtn.style.opacity = '';
+    againBtn.classList.remove('show');
+    card.classList.remove('shake');
+    void card.offsetWidth;
+    card.classList.add('shake');
+  });
+</script>
+
+</body>
+</html>
